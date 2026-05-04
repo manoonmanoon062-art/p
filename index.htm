@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menna Hesham | Software Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #ff00cc, #333399);
+            --secondary-gradient: linear-gradient(135deg, #00d2ff, #3a7bd5);
+            --bg-color: #0b0f19;
+            --card-bg: rgba(20, 25, 40, 0.85); /* زيادة الشفافية قليلاً */
+            --text-color: #ffffff;
+            --text-secondary: #a0aab5;
+            --accent-color: #00d2ff;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --transition-speed: 0.3s;
+        }
+
+        /* وضع النهار (Light Mode) */
+        body.light-mode {
+            --bg-color: #f0f2f5;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-color: #1a1a1a;
+            --text-secondary: #555;
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --accent-color: #3a7bd5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; transition: background-color var(--transition-speed), color var(--transition-speed); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: #333399; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff00cc; }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* توسيط عمودي */
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .background-shapes {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden;
+        }
+        .shape {
+            position: absolute; filter: blur(90px); opacity: 0.5;
+            animation: float 12s infinite ease-in-out alternate;
+        }
+        .shape-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #333399; border-radius: 40% 60% 70% 30%; }
+        .shape-2 { bottom: -10%; right: -10%; width: 40vw; height: 40vw; background: #ff00cc; border-radius: 60% 40% 30% 70%; animation-delay: -2s; }
+        .shape-3 { top: 30%; left: 30%; width: 30vw; height: 30vw; background: #00d2ff; border-radius: 50%; animation-delay: -4s; opacity: 0.3; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(40px, 60px) rotate(15deg); }
+        }
+
+        .cv-container {
+            width: 100%; max-width: 900px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+            margin: auto; /* تأكيد التوسيط */
+        }
+
+        /* زر تبديل الوضع */
+        .theme-toggle {
+            position: absolute; top: 20px; right: 20px;
+            background: var(--card-bg); border: 1px solid var(--glass-border);
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; color: var(--text-color);
+            transition: 0.3s; z-index: 10;
+        }
+        .theme-toggle:hover { transform: rotate(180deg); background: var(--accent-color); color: white; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-section { text-align: center; margin-bottom: 50px; position: relative; }
+        
+        .img-wrapper {
+            position: relative; width: 170px; height: 170px; margin: 0 auto 25px;
+        }
+        
+        .img-wrapper::before {
+            content: ''; position: absolute; inset: -5px;
+            background: var(--primary-gradient);
+            border-radius: 50%; z-index: -1;
+            animation: pulse-glow 3s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .profile-img-container {
+            width: 100%; height: 100%; border-radius: 50%;
+            overflow: hidden; border: 4px solid rgba(255,255,255,0.1);
+            position: relative; z-index: 2;
+            background-color: #1a1a1a; /* لون خلفية في حال عدم تحميل الصورة */
+        }
+        
+        .profile-img-container img {
+            width: 100%; height: 100%; object-fit: cover; /* يمنع تشوه الصورة */
+            transition: transform 0.5s;
+        }
+        .img-wrapper:hover .profile-img-container img { transform: scale(1.1); }
+
+        .name-title h1 {
+            font-size: 2.8rem; font-weight: 700;
+            background: linear-gradient(to right, var(--text-color), var(--accent-color));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 10px; letter-spacing: -1px;
+        }
+        
+        .typewriter {
+            font-size: 1.1rem; color: var(--accent-color); 
+            letter-spacing: 3px; text-transform: uppercase; font-weight: 600;
+            border-right: 2px solid var(--accent-color);
+            white-space: nowrap; overflow: hidden; display: inline-block;
+            animation: blink 0.7s step-end infinite;
+            min-height: 1.5em; /* حجز مساحة للنص */
+        }
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        .section { margin-bottom: 45px; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .section.visible { opacity: 1; transform: translateY(0); }
+
+        .section-title {
+            font-size: 1.4rem; margin-bottom: 25px; display: flex; align-items: center; gap: 15px;
+            color: var(--text-color); border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;
+        }
+        .section-title i {
+            background: var(--secondary-gradient); 
+            width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+            border-radius: 12px; color: white; font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        
+        .info-card {
+            background: rgba(255,255,255,0.03); padding: 25px; border-radius: 20px;
+            border: 1px solid var(--glass-border); transition: all 0.3s ease;
+            position: relative; overflow: hidden;
+        }
+        .info-card:hover { 
+            background: rgba(255,255,255,0.06); 
+            transform: translateY(-5px); 
+            border-color: var(--accent-color);
+        }
+        .info-card h4 { font-size: 1.2rem; margin-bottom: 8px; color: var(--text-color); }
+        .info-card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; }
+        .info-card .highlight { color: var(--accent-color); font-weight: 600; display: block; margin-top: 5px; }
+
+        .skills-list { display: flex; flex-wrap: wrap; gap: 12px; }
+        .skill-tag {
+            background: rgba(255,255,255,0.05); padding: 10px 22px; border-radius: 50px;
+            font-weight: 500; font-size: 0.9rem; transition: 0.3s; cursor: default; 
+            border: 1px solid transparent; color: var(--text-secondary);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .skill-tag:hover {
+            background: var(--bg-color); border-color: var(--accent-color);
+            color: var(--accent-color); transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.2);
+        }
+
+        .project-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            margin-top: 20px; padding: 12px 35px;
+            background: var(--secondary-gradient); color: white; text-decoration: none;
+            border-radius: 50px; font-weight: 600; transition: 0.3s; 
+            box-shadow: 0 4px 15px rgba(58, 123, 213, 0.4);
+        }
+        .project-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(58, 123, 213, 0.6); }
+
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;
+        }
+        .gallery-item {
+            position: relative; height: 180px; border-radius: 15px; overflow: hidden;
+            border: 1px solid var(--glass-border); cursor: pointer; group;
+        }
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover; transition: 0.5s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.15); }
+        .gallery-overlay {
+            position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 15px;
+            opacity: 0; transition: 0.3s; transform: translateY(10px);
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; transform: translateY(0); }
+        .gallery-overlay h4 { font-size: 1rem; color: #fff; }
+        .gallery-overlay p { font-size: 0.8rem; color: #ccc; }
+
+        .social-links { display: flex; justify-content: center; gap: 20px; margin-top: 30px; }
+        .social-icon {
+            width: 55px; height: 55px; background: rgba(255,255,255,0.05); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: var(--text-color);
+            text-decoration: none; font-size: 1.4rem; transition: 0.3s; border: 1px solid var(--glass-border);
+        }
+        .social-icon:hover { 
+            background: var(--primary-gradient); border-color: transparent;
+            transform: rotate(360deg) scale(1.1); color: white;
+        }
+
+        /* --- تحسينات الموبايل (Mobile Fixes) --- */
+        @media (max-width: 768px) {
+            body { padding: 20px 10px; align-items: flex-start; }
+            
+            .cv-container { 
+                padding: 30px 20px; 
+                border-radius: 20px;
+                margin-top: 10px;
+            }
+
+            .name-title h1 { font-size: 2rem; }
+            
+            .typewriter { font-size: 0.9rem; letter-spacing: 1px; }
+
+            .info-grid { grid-template-columns: 1fr; } /* عمود واحد للمعلومات */
+            
+            .gallery-grid { grid-template-columns: 1fr; } /* عمود واحد للصور */
+            
+            .section-title { font-size: 1.2rem; }
+            
+            .img-wrapper { width: 140px; height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="cv-container">
+        <!-- زر تبديل الوضع -->
+        <div class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+        </div>
+
+        <div class="profile-section">
+            <div class="img-wrapper">
+                <div class="profile-img-container">
+                    <!-- تم إضافة رابط احتياطي في حالة عدم وجود الصورة -->
+                    <img src="mm.jpeg" onerror="this.src='https://ui-avatars.com/api/?name=Menna+Hesham&background=0D8ABC&color=fff&size=256'" alt="Menna Hesham">
+                </div>
+            </div>
+            
+            <div class="name-title">
+                <h1>Menna Hesham</h1>
+                <p class="typewriter" id="typewriter"></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Education & Experience</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4><i class="fas fa-university" style="color:#00d2ff; margin-right:8px;"></i> Faculty of Computers and Information</h4>
+                    <span class="highlight">Software Engineering Student</span>
+                    <p>Specializing in Algorithms, Data Structures, and AI Systems.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-briefcase" style="color:#ff00cc; margin-right:8px;"></i> Al-Hayat Center</h4>
+                    <span class="highlight">Technical Trainee & Developer</span>
+                    <p>Developed real-world solutions and contributed to the El-Haya Platform project.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title"><i class="fas fa-code"></i> Technical Skills</h3>
+            <div class="skills-list">
+                <span class="skill-tag"><i class="fab fa-python"></i> Python</span>
+                <span class="skill-tag"><i class="fas fa-code"></i> C++</span>
+                <span class="skill-tag"><i class="fas fa-globe"></i> Web Development</span>
+                <span class="skill-tag"><i class="fas fa-brain"></i> Artificial Intelligence</span>
+                <span class="skill-tag"><i class="fas fa-robot"></i> Machine Learning</span>
+                <span class="skill-tag"><i class="fas fa-database"></i> SQL</span>
+                <span class="skill-tag"><i class="fas fa-lightbulb"></i> Problem Solving</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title"><i class="fas fa-rocket"></i> Featured Project</h3>
+            <div class="info-card" style="border-left: 4px solid #ff00cc;">
+                <h4>El-Haya Center Platform</h4>
+                <p>A comprehensive digital platform built during my internship to facilitate center services. Built using modern web technologies.</p>
+                <a href="https://manoonmanoon062-art.github.io/El-haya/" target="_blank" class="project-btn">
+                    View Live Project <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title"><i class="fas fa-images"></i> Gallery & Moments</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tech Work">
+                    <div class="gallery-overlay">
+                        <h4>Development</h4>
+                        <p>Coding & Design</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Team">
+                    <div class="gallery-overlay">
+                        <h4>Collaboration</h4>
+                        <p>Teamwork at Al-Hayat</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images.jpg" onerror="this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'" alt="Workshop">
+                    <div class="gallery-overlay">
+                        <h4>Learning</h4>
+                        <p>Tech Workshops</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="download.jpg" onerror="this.src='https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'" alt="Security">
+                    <div class="gallery-overlay">
+                        <h4>Innovation</h4>
+                        <p>AI Solutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- تم نقل الروابط الاجتماعية داخل الحاوية الرئيسية -->
+        <div class="section">
+            <div class="social-links">
+                <a href="https://www.facebook.com/share/1CcGkAYDgD/" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <!-- يمكنك إضافة المزيد من الأيقونات هنا -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            if (body.classList.contains('light-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // 2. Typewriter Effect
+        const textElement = document.getElementById('typewriter');
+        const phrases = ["Software Engineer", "AI Specialist", "Web Developer"];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 100;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 50;
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 100;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000; // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        document.addEventListener('DOMContentLoaded', type);
+
+        // 3. Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
